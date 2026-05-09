@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Icon</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { background: var(--cream); margin: 0; }
+  body { padding: 0; height: 220px; display: flex; align-items: center; justify-content: center; gap: 48px; }
+  .swatch { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .tile { width: 88px; height: 88px; border-radius: var(--r-lg); display: flex; align-items: center; justify-content: center; }
+  .tile.light { background: var(--cream); border: 1px solid var(--border); }
+  .tile.dark  { background: var(--warm-night); }
+  .tile.gradient { background: var(--fireside-gradient); }
+  img { width: 56px; height: 56px; }
+  .label { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-subtle); }
+</style></head>
+<body>
+  <div class="swatch"><div class="tile light"><img src="../assets/fireside-icon.png"></div><div class="label">Cream</div></div>
+  <div class="swatch"><div class="tile dark"><img src="../assets/fireside-icon.png"></div><div class="label">Warm night</div></div>
+  <div class="swatch"><div class="tile gradient"><img src="../assets/fireside-icon.png"></div><div class="label">Gradient</div></div>
+</body></html>

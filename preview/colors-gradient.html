@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fireside gradient</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { background: var(--cream); margin: 0; }
+  body { padding: 24px; }
+  .grad { height: 140px; border-radius: var(--r-lg); background: var(--fireside-gradient); position: relative; box-shadow: var(--glow); }
+  .stops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--fg-subtle); }
+  .stops div { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 999px; }
+</style></head>
+<body>
+  <div class="grad"></div>
+  <div class="stops">
+    <div><span class="dot" style="background:#E85D04"></span>#E85D04 · 0%</div>
+    <div><span class="dot" style="background:#FF6B35"></span>#FF6B35 · 35%</div>
+    <div><span class="dot" style="background:#F7931E"></span>#F7931E · 70%</div>
+    <div><span class="dot" style="background:#FFB627"></span>#FFB627 · 100%</div>
+  </div>
+</body></html>

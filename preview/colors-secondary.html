@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Secondary palette</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { background: var(--cream); margin: 0; }
+  body { padding: 24px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .swatch { display: flex; flex-direction: column; gap: 8px; }
+  .chip { height: 96px; border-radius: var(--r-md); }
+  .name { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+  .hex  { font-family: var(--font-mono); font-size: 12px; color: var(--fg-subtle); }
+</style></head>
+<body>
+  <div class="row">
+    <div class="swatch"><div class="chip" style="background:#E85D04"></div><div class="name">Flame</div><div class="hex">#E85D04</div></div>
+    <div class="swatch"><div class="chip" style="background:#1A1816"></div><div class="name">Warm night</div><div class="hex">#1A1816</div></div>
+    <div class="swatch"><div class="chip" style="background:#FFB627"></div><div class="name">Golden</div><div class="hex">#FFB627</div></div>
+  </div>
+</body></html>

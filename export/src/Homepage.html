@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1280"/>
+<title>Fireside - how does your product land?</title>
+<meta name="ext-resource-dependency" content="assets/fireside-logo-for-light.png" data-resource-id="logoLight"/>
+<meta name="ext-resource-dependency" content="assets/fireside-logo-for-dark.png" data-resource-id="logoDark"/>
+<template id="__bundler_thumbnail" data-bg-color="#FAF6F0">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FAF6F0"/>
+    <circle cx="600" cy="400" r="160" fill="#FF6B35"/>
+    <text x="600" y="620" text-anchor="middle" font-family="Georgia, serif" font-size="64" font-weight="600" fill="#2D2A26">Fireside</text>
+  </svg>
+</template>
+<link rel="icon" href="assets/fireside-icon.png"/>
+<link rel="stylesheet" href="colors_and_type.css"/>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); }
+
+  /* ---------- Buttons (page-local) ---------- */
+  .btn { font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1; border: 0; cursor: pointer; padding: 16px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; transition: all 220ms cubic-bezier(0.16,1,0.3,1); text-decoration: none; }
+  .btn--primary { background: var(--ember); color: #fff; box-shadow: 0 8px 32px rgba(255,107,53,0.25); }
+  .btn--primary:hover { background: var(--flame); box-shadow: 0 12px 40px rgba(255,107,53,0.35); transform: translateY(-1px); }
+  .btn--ghost-light { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.55); }
+  .btn--ghost-light:hover { background: rgba(255,255,255,0.10); }
+  .btn--ghost-dark { background: transparent; color: var(--charcoal); border: 1px solid #D8D2CB; }
+  .btn--ghost-dark:hover { background: #F5EFE8; }
+  .btn--cream { background: var(--cream); color: var(--charcoal); }
+  .btn--cream:hover { background: #FFFFFF; }
+
+  .arrow { width: 14px; height: 14px; }
+
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--flame); }
+  .eyebrow--cream { color: var(--golden); }
+
+  /* ---------- Nav ---------- */
+  nav.top {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+    background: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 64px;
+  }
+  nav.top .brand img { height: 28px; display: block; }
+  nav.top .links { display: flex; gap: 32px; }
+  nav.top .links a { color: var(--charcoal); font-size: 14px; font-weight: 500; text-decoration: none; }
+  nav.top .links a:hover { opacity: 0.7; }
+  nav.top .cta { display: flex; gap: 14px; align-items: center; }
+  nav.top .cta .quiet { color: var(--charcoal); font-size: 14px; text-decoration: none; }
+
+  /* ---------- HEADER ---------- */
+  header.hero {
+    position: relative;
+    width: 100%;
+    height: min(calc(100vw * 17 / 30), 100vh);
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    color: var(--charcoal);
+    display: flex; align-items: center;
+    background: #fff;
+  }
+  /* Two layered hero images with a draggable reveal slider. */
+  header.hero .reveal { position: absolute; inset: 0; user-select: none; }
+  header.hero .reveal img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 66.67%;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  header.hero .reveal img.top {
+    /* Clipped on the right; the visible portion is from 0 → var(--reveal). */
+    clip-path: inset(0 calc(100% - var(--reveal, 50%)) 0 0);
+  }
+  header.hero .reveal .handle {
+    position: absolute; top: 0; bottom: 0;
+    left: var(--reveal, 50%);
+    width: 2px; margin-left: -1px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: 0 0 0 1px rgba(45,42,38,0.15), 0 8px 24px rgba(255,107,53,0.25);
+    cursor: ew-resize;
+    z-index: 3;
+  }
+  header.hero .reveal .handle::before,
+  header.hero .reveal .handle::after {
+    content: ''; position: absolute; left: 50%; top: 0; bottom: 0;
+    border-left: 1px dashed rgba(255,255,255,0.5);
+  }
+  header.hero .reveal .grip {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px; height: 56px; border-radius: 999px;
+    background: var(--ember);
+    box-shadow: 0 8px 24px rgba(255,107,53,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    cursor: ew-resize;
+  }
+  header.hero .reveal .grip svg { width: 22px; height: 22px; color: #fff; }
+  header.hero .reveal .label {
+    position: absolute; top: 28px;
+    padding: 6px 12px; border-radius: 999px;
+    font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    background: rgba(255,255,255,0.85); color: var(--charcoal);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(45,42,38,0.10);
+    z-index: 3;
+  }
+  header.hero .reveal .label.l { left: 28px; }
+  header.hero .reveal .label.r { right: 28px; background: rgba(45,42,38,0.55); color: #fff; border-color: rgba(255,255,255,0.18); }
+
+  header.hero .inner { position: relative; z-index: 4; max-width: 1280px; margin: 0 auto; width: 100%; padding: 96px 64px; pointer-events: none; }
+  header.hero .inner > * { pointer-events: auto; }
+
+  /* Header text - charcoal, sits over the white studio half on the left. */
+  header.hero .inner { display: flex; flex-direction: column; align-items: flex-start; }
+  header.hero .hearth { max-width: 520px; }
+  header.hero h1, header.hero p.sub { color: var(--charcoal); transition: color 220ms ease; }
+  header.hero h1 em { font-style: normal; color: inherit; transition: color 220ms ease; }
+  /* When the slider has revealed the dark image over the text area, flip text to white. */
+  header.hero.over-dark h1,
+  header.hero.over-dark p.sub,
+  header.hero.over-dark p.sub span { color: #fff !important; }
+  header.hero.over-dark h1 em { color: inherit; }
+  header.hero.over-dark .btn--ghost-light {
+    color: #fff;
+    border-color: rgba(255,255,255,0.55);
+    background: transparent;
+  }
+  header.hero.over-dark .btn--ghost-light:hover { background: rgba(255,255,255,0.10); }
+  header.hero .btn--ghost-light {
+    color: var(--charcoal);
+    border-color: rgba(45,42,38,0.30);
+    background: transparent;
+  }
+  header.hero .btn--ghost-light:hover { background: rgba(45,42,38,0.06); }
+  header.hero h1 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 1.0; letter-spacing: -0.025em;
+    margin: 0 0 24px; max-width: 14ch; text-wrap: balance;
+    color: var(--charcoal);
+  }
+  header.hero p.sub {
+    font-size: 22px; line-height: 1.4; color: var(--charcoal);
+    max-width: 48ch; margin: 0 0 36px;
+  }
+  header.hero .ctas { display: flex; gap: 14px; align-items: center; }
+
+  /* ---------- Section: Audience Network (numbers + UGC) ---------- */
+  section.network {
+    padding: 140px 64px 120px;
+    background: #fff;
+    color: var(--charcoal);
+    position: relative; overflow: hidden;
+  }
+  section.network .wrap { max-width: 1280px; margin: 0 auto; }
+  section.network .head { max-width: 880px; margin: 0 auto 64px; text-align: center; }
+  section.network .head .eyebrow { display: inline-block; }
+  section.network h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(44px, 5.4vw, 72px); line-height: 1.0; letter-spacing: -0.025em;
+    margin: 18px 0 0; color: var(--charcoal); text-wrap: balance;
+  }
+
+  section.network .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    margin: 0 auto 56px; max-width: 1180px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  section.network .stat {
+    padding: 56px 24px 48px; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  section.network .stat:last-child { border-right: 0; }
+  section.network .stat .num {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: clamp(80px, 10vw, 140px);
+    line-height: 0.9; letter-spacing: -0.05em;
+    color: var(--charcoal);
+    font-feature-settings: "tnum" 1, "lnum" 1;
+  }
+  section.network .stat .lbl {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--ash); margin-top: 18px;
+    letter-spacing: 0.10em; text-transform: uppercase;
+  }
+
+  section.network .lede {
+    max-width: 60ch; margin: 24px auto 0; text-align: center;
+    font-size: 18px; line-height: 1.55; color: var(--ash);
+  }
+
+  section.hands .gallery {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  section.hands .gallery .cell {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px; overflow: hidden;
+    background: var(--bg-sunken);
+  }
+  section.hands .gallery .cell img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  section.hands .gallery .cap {
+    position: absolute; left: 10px; bottom: 10px;
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.10em; text-transform: uppercase;
+    color: #fff; padding: 4px 8px;
+    background: rgba(45,42,38,0.55); border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  /* ---------- Section 2: In their hands ---------- */
+  section.hands {
+    padding: 120px 64px;
+    background: var(--cream);
+  }
+  section.hands .wrap { max-width: 1280px; margin: 0 auto; }
+  section.hands .head { max-width: 760px; margin: 0 auto 72px; text-align: center; }
+  section.hands .head .eyebrow { display: inline-block; }
+  section.hands h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(40px, 5vw, 64px); line-height: 1.0; letter-spacing: -0.025em;
+    margin: 18px 0 24px; color: var(--charcoal); text-wrap: balance;
+  }
+  section.hands .head p { color: var(--ash); font-size: 18px; line-height: 1.55; margin: 0 auto 12px; max-width: 56ch; }
+  section.hands .head p:last-child { margin-bottom: 0; }
+  section.hands .head p strong { color: var(--charcoal); font-weight: 600; }
+
+  section.hands .cols {
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 56px; align-items: center;
+  }
+
+  .timeline {
+    background: #fff; border-radius: 24px; padding: 28px;
+    box-shadow: var(--glow);
+    position: relative;
+  }
+  .timeline .row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px dashed var(--border); }
+  .timeline .row:last-child { border-bottom: 0; }
+  .timeline .marker { width: 28px; height: 28px; border-radius: 999px; background: rgba(255,107,53,0.10); color: var(--flame); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+  .timeline .marker.done { background: var(--ember); color: #fff; }
+  .timeline .col { flex: 1; }
+  .timeline .when { font-family: var(--font-mono); font-size: 11px; color: var(--stone); letter-spacing: 0.04em; text-transform: uppercase; }
+  .timeline .what { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--charcoal); margin-top: 4px; letter-spacing: -0.005em; }
+  .timeline .pill { position: absolute; top: -14px; right: 24px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: 0 6px 18px rgba(45,42,38,0.10); font-size: 12px; color: var(--charcoal); font-weight: 500; }
+  .pill .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--ember); box-shadow: 0 0 0 3px rgba(255,107,53,0.20); }
+
+  /* ---------- Section 3: Lifecycle ---------- */
+  section.lifecycle {
+    padding: 120px 64px;
+    background: #fff;
+  }
+  section.lifecycle .wrap { max-width: 1280px; margin: 0 auto; }
+  section.lifecycle .head { max-width: 760px; margin: 0 auto 56px; text-align: center; }
+  section.lifecycle .head .eyebrow { display: inline-block; }
+  section.lifecycle h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(40px, 5vw, 64px); line-height: 1.0; letter-spacing: -0.025em;
+    margin: 18px 0 24px; color: var(--charcoal); text-wrap: balance;
+  }
+  section.lifecycle .body { color: var(--ash); font-size: 18px; line-height: 1.55; max-width: 56ch; margin: 0 auto; }
+
+  .phases { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; align-items: stretch; position: relative; }
+  .phase {
+    background: #fff; padding: 24px 20px; border-radius: 0;
+    border: 1px solid var(--border); border-right: 0;
+    position: relative;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 200px;
+  }
+  .phase:first-child { border-radius: 16px 0 0 16px; }
+  .phase:last-child { border-radius: 0 16px 16px 0; border-right: 1px solid var(--border); }
+  .phase .step { font-family: var(--font-mono); font-size: 11px; color: var(--stone); letter-spacing: 0.06em; text-transform: uppercase; }
+  .phase h3 { font-family: var(--font-display); font-weight: 600; font-size: 22px; margin: 12px 0 0; letter-spacing: -0.01em; line-height: 1.1; color: var(--charcoal); }
+  .phase .note { font-size: 13px; color: var(--ash); line-height: 1.5; margin-top: 14px; }
+  .phase .arrow-between { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; background: #fff; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: var(--ember); z-index: 2; }
+  .phase:last-child .arrow-between { display: none; }
+  .phase.accent { background: #FFF6EE; border-color: rgba(255,107,53,0.30); }
+  .phase.accent h3 { color: var(--flame); }
+
+  .accountable {
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 36px;
+    padding: 18px 22px;
+    background: #fff; border-radius: 14px; border: 1px solid var(--border);
+    max-width: 640px;
+  }
+  .accountable .dot { width: 10px; height: 10px; background: var(--ember); border-radius: 999px; box-shadow: 0 0 0 4px rgba(255,107,53,0.18); flex-shrink: 0; }
+  .accountable p { margin: 0; font-size: 14px; color: var(--charcoal); }
+
+  /* ---------- Mid CTA ---------- */
+  section.midcta {
+    padding: 0;
+    background: var(--ember);
+  }
+  section.midcta .panel {
+    max-width: 1280px; margin: 0 auto;
+    padding: 96px 64px;
+    color: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    flex-wrap: wrap;
+    position: relative; overflow: hidden;
+  }
+  section.midcta h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; max-width: 18ch; color: #fff; position: relative; z-index: 1; }
+  section.midcta .row { display: flex; gap: 14px; position: relative; z-index: 1; }
+
+  /* ---------- Section 4: Questions ---------- */
+  section.questions {
+    padding: 120px 64px;
+    background: var(--cream);
+  }
+  section.questions .wrap { max-width: 1100px; margin: 0 auto; text-align: left; }
+  section.questions h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(40px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.025em;
+    margin: 16px 0 56px; color: var(--charcoal); max-width: 16ch; text-wrap: balance;
+  }
+  section.questions h2 em { font-style: normal; color: var(--ember); }
+  .q-list { display: flex; flex-direction: column; }
+  .q {
+    display: flex; align-items: baseline; gap: 24px;
+    padding: 22px 0; border-top: 1px solid var(--border);
+    transition: padding 220ms cubic-bezier(0.16,1,0.3,1);
+  }
+  .q:last-child { border-bottom: 1px solid var(--border); }
+  .q:hover { padding-left: 12px; }
+  .q .num { font-family: var(--font-mono); font-size: 13px; color: var(--stone); width: 32px; flex-shrink: 0; }
+  .q .text { font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.2; letter-spacing: -0.015em; color: var(--charcoal); flex: 1; text-wrap: balance; }
+  .q .arrow-mark { color: var(--ember); opacity: 0.6; font-family: var(--font-display); font-size: 20px; }
+  .q:hover .arrow-mark { opacity: 1; }
+
+  /* ---------- Section 5: Quote ---------- */
+  section.quote {
+    padding: 120px 64px;
+    background: var(--charcoal);
+    color: var(--cream);
+    position: relative; overflow: hidden;
+  }
+  section.quote .wrap { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; }
+  section.quote .mark { font-family: var(--font-display); font-weight: 600; font-size: 120px; line-height: 0.6; color: var(--ember); }
+  section.quote blockquote {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(28px, 3.6vw, 44px); line-height: 1.2; letter-spacing: -0.015em;
+    margin: 16px 0 36px; max-width: 24ch; color: #fff; text-wrap: balance;
+  }
+  section.quote .by { display: flex; align-items: center; gap: 14px; }
+  section.quote .avatar { width: 44px; height: 44px; border-radius: 999px; background: var(--ember); object-fit: cover; display: block; }
+  section.quote .by .name { font-weight: 600; font-size: 15px; color: #fff; }
+  section.quote .by .role { font-size: 13px; color: #C9C2BC; }
+  section.quote .placeholder { display: inline-block; margin-top: 18px; font-family: var(--font-mono); font-size: 11px; color: var(--stone); letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border: 1px dashed var(--stone); border-radius: 999px; }
+
+  /* ---------- Final CTA ---------- */
+  section.final {
+    padding: 140px 64px;
+    background: #fff;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  section.final .wrap { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+  section.final h2 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(48px, 6vw, 80px); line-height: 1.0; letter-spacing: -0.025em;
+    margin: 0 0 36px; color: var(--charcoal); text-wrap: balance;
+  }
+  section.final .row { display: flex; gap: 14px; justify-content: center; }
+
+  /* ---------- Footer ---------- */
+  footer.f {
+    background: var(--charcoal); color: var(--cream);
+    padding: 56px 64px 32px;
+  }
+  footer.f .wrap { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  footer.f .brand { display: flex; align-items: center; gap: 12px; }
+  footer.f .brand img { height: 26px; }
+  footer.f .links { display: flex; gap: 24px; }
+  footer.f .links a { color: #C9C2BC; font-size: 14px; text-decoration: none; }
+  footer.f .links a:hover { color: var(--cream); }
+  footer.f .fine { font-size: 12px; color: var(--stone); margin-top: 24px; text-align: center; }
+</style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="hero" style="--reveal: 59%;">
+    <div class="reveal" id="heroReveal">
+      <img class="bottom" src="assets/hero-real.png" alt="" aria-hidden="true"/>
+      <img class="top" src="assets/hero-studio.png" alt="" aria-hidden="true"/>
+      <div class="handle">
+        <div class="grip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6"/><path d="m15 6 6 6-6 6"/></svg>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var hero = document.querySelector('header.hero');
+        var reveal = document.getElementById('heroReveal');
+        var dragging = false;
+        function setFromX(clientX){
+          var rect = reveal.getBoundingClientRect();
+          var pct = ((clientX - rect.left) / rect.width) * 100;
+          pct = Math.max(4, Math.min(96, pct));
+          hero.style.setProperty('--reveal', pct + '%');
+          // Text sits in the left ~46% of the hero. When the slider is left of
+          // that boundary, the dark image is showing under the text -> flip white.
+          hero.classList.toggle('over-dark', pct < 33.333);
+        }
+        function start(e){ dragging = true; document.body.style.cursor = 'ew-resize'; setFromX((e.touches?e.touches[0]:e).clientX); e.preventDefault(); }
+        function move(e){ if(!dragging) return; setFromX((e.touches?e.touches[0]:e).clientX); }
+        function end(){ dragging = false; document.body.style.cursor = ''; }
+        reveal.addEventListener('mousedown', start);
+        reveal.addEventListener('touchstart', start, {passive:false});
+        window.addEventListener('mousemove', move);
+        window.addEventListener('touchmove', move, {passive:true});
+        window.addEventListener('mouseup', end);
+        window.addEventListener('touchend', end);
+      })();
+    </script>
+
+    <nav class="top">
+      <a class="brand" href="#"><img src="assets/fireside-logo-for-light.png" alt="Fireside"/></a>
+      <div class="links">
+        <a href="#">How it works</a>
+        <a href="#">Audience network</a>
+        <a href="#">Customers</a>
+        <a href="#">Pricing</a>
+      </div>
+      <div class="cta">
+        <a class="quiet" href="#">Sign in</a>
+        <a class="btn btn--primary" href="#">Ask Fireside
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </nav>
+
+    <div class="inner">
+      <div class="hearth">
+        <h1>How does your product <em>land</em>?</h1>
+        <p class="sub"><span style="color: rgb(45, 42, 38)">Put real products in real hands and get insights in days</span></p>
+        <div class="ctas">
+          <a class="btn btn--primary" href="#">Ask Fireside
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="btn btn--ghost-light" href="#" style="opacity: 1">How it works</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: AUDIENCE NETWORK -->
+  <section class="network">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">The Audience Network</div>
+        <h2>Where real products meet real people at AI speed</h2>
+        <p class="lede">Fireside reaches consumers through the partner apps, games, and supply networks they already use - not the usual survey pool. Bring your own customers, tap into the Fireside Audience Network, or do both.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">100M+</div>
+          <div class="lbl">People in network</div>
+        </div>
+        <div class="stat">
+          <div class="num">180+</div>
+          <div class="lbl">Countries</div>
+        </div>
+        <div class="stat">
+          <div class="num">40+</div>
+          <div class="lbl">Languages</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: IN THEIR HANDS -->
+  <section class="hands">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">In-context product testing</div>
+        <h2>Get it in their hands</h2>
+        <p>Ship your physical product to Fireside. Within 72 hours of arrival, it will reach the homes, kitchens, cars, gyms, beaches, garages, and routines where it actually needs to work.</p>
+      </div>
+
+      <div class="cols">
+        <div class="gallery">
+          <div class="cell"><img src="assets/ugc-workshop.png" alt="" loading="lazy"/></div>
+          <div class="cell"><img src="assets/ugc-kitchen.png" alt="" loading="lazy"/></div>
+          <div class="cell"><img src="assets/ugc-bathroom.png" alt="" loading="lazy"/></div>
+          <div class="cell"><img src="assets/ugc-park.png" alt="" loading="lazy"/></div>
+          <div class="cell"><img src="assets/ugc-beach.png" alt="" loading="lazy"/></div>
+          <div class="cell"><img src="assets/ugc-bedroom.png" alt="" loading="lazy"/></div>
+        </div>
+
+        <div class="timeline">
+        <div class="pill"><span class="dot"></span> 72-hour ship to test</div>
+        <div class="row">
+          <div class="marker done">1</div>
+          <div class="col">
+            <div class="when">Day 0</div>
+            <div class="what">You ship the product to Fireside.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="marker done">2</div>
+          <div class="col">
+            <div class="when">Day 1 - 3</div>
+            <div class="what">In real homes, in the routines that matter.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="marker done">3</div>
+          <div class="col">
+            <div class="when">Day 4 - 5</div>
+            <div class="what">Real conversations as people actually use it.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="marker done">4</div>
+          <div class="col">
+            <div class="when">By Friday</div>
+            <div class="what">A clear read - what to keep, what to fix.</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: LIFECYCLE -->
+  <section class="lifecycle">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="eyebrow">The full product lifecycle</div>
+          <h2>Your partner for every stage</h2>
+          <p class="body">AI speeds up every step while humans stay accountable for the answers. Fireside finds the right people to capture conversations and turn them into a clear read. </p>
+        </div>
+      </div>
+
+      <div class="phases">
+        <div class="phase">
+          <div>
+            <div class="step">01</div>
+            <h3>Discovery</h3>
+          </div>
+          <div class="note">What problem are we actually solving, and for whom?</div>
+          <div class="arrow-between">→</div>
+        </div>
+        <div class="phase">
+          <div>
+            <div class="step">02</div>
+            <h3>Concept</h3>
+          </div>
+          <div class="note">Which idea has the strongest pull with the right people?</div>
+          <div class="arrow-between">→</div>
+        </div>
+        <div class="phase">
+          <div>
+            <div class="step">03</div>
+            <h3>Prototype</h3>
+          </div>
+          <div class="note">Does it work in the context it was built for?</div>
+          <div class="arrow-between">→</div>
+        </div>
+        <div class="phase">
+          <div>
+            <div class="step">04</div>
+            <h3>Pre-launch</h3>
+          </div>
+          <div class="note">Package, claim, format - what should we ship?</div>
+          <div class="arrow-between">→</div>
+        </div>
+        <div class="phase accent">
+          <div>
+            <div class="step">05</div>
+            <h3>In-market</h3>
+          </div>
+          <div class="note">Why is the market reacting the way it is - and what changes next?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MID CTA -->
+  <section class="midcta">
+    <div class="panel">
+      <h2>See what happens when your product lands.</h2>
+      <div class="row">
+        <a class="btn btn--cream" href="#">Ask Fireside
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn--ghost-light" href="#">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: QUESTIONS -->
+  <section class="questions">
+    <div class="wrap">
+      <h2>Bring the question. Get the <em><span style="color: rgb(45, 42, 38);">answer</span></em>.</h2>
+      <div class="q-list">
+        <div class="q"><div class="num">01</div><div class="text">Will people understand this?</div><div class="arrow-mark">→</div></div>
+        <div class="q"><div class="num">02</div><div class="text">Does the product work in the context it was built for?</div><div class="arrow-mark">→</div></div>
+        <div class="q"><div class="num">03</div><div class="text">Which package, claim, or format should we choose?</div><div class="arrow-mark">→</div></div>
+        <div class="q"><div class="num">04</div><div class="text">What changes when people actually try it?</div><div class="arrow-mark">→</div></div>
+        <div class="q"><div class="num">05</div><div class="text">Why is the market not reacting the way we expected?</div><div class="arrow-mark">→</div></div>
+        <div class="q"><div class="num">06</div><div class="text">What should we fix before launch?</div><div class="arrow-mark">→</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: QUOTE -->
+  <section class="quote">
+    <div class="wrap">
+      <div class="mark">"</div>
+      <blockquote>The value was not just speed. It was confidence. We saw how people reacted, what they misunderstood, and what we needed to change before launch.</blockquote>
+      <div class="by">
+        <img class="avatar" src="images/cmo-portrait.png" alt="" />
+        <div>
+          <div class="name">CMO</div>
+          <div class="role">Consumer goods brand</div>
+        </div>
+      </div>
+      <div class="placeholder">Concept quote for mockup</div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Have a product question?</h2>
+      <div class="row">
+        <a class="btn btn--primary" href="#">Ask Fireside
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn--ghost-dark" href="#">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="f">
+    <div class="wrap">
+      <div class="brand"><img src="assets/fireside-logo-for-dark.png" alt="Fireside"/></div>
+      <div class="links">
+        <a href="#">How it works</a>
+        <a href="#">Audience network</a>
+        <a href="#">Customers</a>
+        <a href="#">Pricing</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="fine">© 2026 Fireside Labs, Inc. · Real people. Real conversations. Real insights.</div>
+  </footer>
+
+</body>
+</html>
+
+<style id="__om-edit-overrides">
+.sub >:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) >:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) { border-color: rgb(220, 218, 217) !important }
+.sub >:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) >:is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,blockquote,figcaption,label,span,a,em,strong,small,td,th,caption) { border-radius: 25px !important }
+</style>

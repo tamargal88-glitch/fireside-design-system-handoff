@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ember shapes</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  html, body { background: var(--cream); margin: 0; }
+  body { padding: 0; height: 220px; position: relative; overflow: hidden; }
+  .stage { position: absolute; inset: 0; }
+  .blob { position: absolute; border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; filter: blur(28px); opacity: 0.55; }
+  .b1 { width: 220px; height: 200px; left: -60px; top: -40px; background: radial-gradient(circle at 30% 30%, #FFB627, #FF6B35 60%, transparent 75%); }
+  .b2 { width: 180px; height: 170px; right: -30px; top: 30px; background: radial-gradient(circle at 50% 50%, #F7931E, #E85D04 60%, transparent 80%); opacity: 0.45; }
+  .b3 { width: 130px; height: 130px; right: 120px; bottom: -40px; background: radial-gradient(circle at 50% 50%, #FFB627, #FF6B35 60%, transparent 80%); opacity: 0.5; }
+  .label { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--charcoal); letter-spacing: -0.01em; }
+</style></head>
+<body>
+  <div class="stage">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="label">Soft. Asymmetric. Atmospheric.</div>
+  </div>
+</body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=1280"/>
+<title>Fireside · Workspace</title>
+<link rel="icon" href="../../assets/fireside-icon.png"/>
+<link rel="stylesheet" href="../../colors_and_type.css"/>
+<link rel="stylesheet" href="app.css"/>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="TopBar.jsx"></script>
+<script type="text/babel" src="StudyCard.jsx"></script>
+<script type="text/babel" src="Insight.jsx"></script>
+<script type="text/babel" src="ConversationView.jsx"></script>
+<script type="text/babel" src="Composer.jsx"></script>
+
+<script type="text/babel">
+const STUDIES = [
+  { id: "s1", status: "Live · 23 talking",  statusKind: "live", when: "Started Tue", title: "Why did you stop reordering?",         audience: "Lapsed customers · last 90d", convos: 47, minutes: 6.8, themes: 5 },
+  { id: "s2", status: "Done",                statusKind: "done", when: "Friday",      title: "Which name feels like a real meal?",   audience: "Weekday cooks · 25-44",      convos: 32, minutes: 5.2, themes: 4 },
+  { id: "s3", status: "Done",                statusKind: "done", when: "Apr 21",      title: "Would you switch for two-day shipping?", audience: "Subscribers · 6m+ tenure",  convos: 28, minutes: 7.1, themes: 6 },
+  { id: "s4", status: "Draft",               statusKind: "draft",when: "Saved 2h ago",title: "Untitled brand decision",              audience: "Audience not chosen yet",   convos: 0,  minutes: 0,   themes: 0 },
+  { id: "s5", status: "Done",                statusKind: "done", when: "Mar 14",      title: "What's the moment you tell a friend?", audience: "Power users · NPS 9-10",   convos: 41, minutes: 8.4, themes: 7 },
+];
+
+const INSIGHT = {
+  cited: 18,
+  title: "Shipping speed is the deal-breaker, not price.",
+  body: "Across 47 conversations, 18 cited multi-day shipping as the reason they didn't reorder. Pricing came up only twice, and never as the primary blocker.",
+  quotes: [
+    { text: "I almost reordered, but the box took a week. By then I'd grabbed something at the store.", by: "Maya", context: "lapsed · 04:12" },
+    { text: "If I knew it would be here in two days, I'd just keep ordering. That's the whole thing.",   by: "Jordan", context: "lapsed · 03:48" },
+    { text: "It's not the price. I'm fine with the price. It's the wait.",                              by: "Priya",  context: "lapsed · 06:01" },
+  ],
+};
+
+const CONVERSATION = {
+  name: "Maya P.",
+  meta: "Lapsed customer · Austin, TX · age 32",
+  turns: [
+    { who: "us",   t: "04:08", text: "Take me back to the last time you didn't reorder. What happened?" },
+    { who: "them", t: "04:12", text: "I almost reordered, but the box took a week. By then I'd grabbed something at the store.", tags: ["shipping", "convenience"] },
+    { who: "us",   t: "04:20", text: "And what would have changed it for you?" },
+    { who: "them", t: "04:31", text: "Honestly? Two-day shipping. That's the whole thing. The price is fine.", tags: ["shipping", "price-not-blocker"] },
+  ],
+};
+
+function App() {
+  const [active, setActive] = React.useState("studies");
+  return (
+    <div className="ap-shell">
+      <Sidebar active={active} onNav={setActive}/>
+      <main>
+        <TopBar crumbs={["Conversations", "Why did you stop reordering?"]}/>
+        <div className="ap-page">
+          <div className="ap-page__head">
+            <div>
+              <h1 className="ap-page__title">Conversations</h1>
+              <p className="ap-page__sub">Five real audiences. Real answers, by Friday.</p>
+            </div>
+            <div style={{display:"flex", gap:8}}>
+              <button className="ap-btn ap-btn--ghost">All studies</button>
+            </div>
+          </div>
+
+          <Composer/>
+
+          <div className="ap-tabs">
+            <button className="ap-tab is-active">All</button>
+            <button className="ap-tab">Live</button>
+            <button className="ap-tab">Done</button>
+            <button className="ap-tab">Drafts</button>
+          </div>
+
+          <div className="ap-grid">
+            {STUDIES.map(s => <StudyCard key={s.id} study={s}/>)}
+          </div>
+
+          <div style={{height:36}}/>
+
+          <h2 style={{fontFamily:"var(--font-display)", fontWeight:600, fontSize:24, letterSpacing:"-0.01em", margin:"0 0 14px"}}>Live: <span style={{color:"var(--ember)"}}>Why did you stop reordering?</span></h2>
+
+          <div className="ap-detail">
+            <ConversationView conversation={CONVERSATION}/>
+            <Insight insight={INSIGHT}/>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
